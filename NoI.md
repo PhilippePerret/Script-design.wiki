@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-__ DERNIER NUMÉRO DE NOTE : 1 __
+**DERNIER NUMÉRO DE NOTE : 1**
 
 * Prendre le dernier numéro de note pour composer la nouvelle,
 * créer la nouvelle note comme un titre de niveau 3
