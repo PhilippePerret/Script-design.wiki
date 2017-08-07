@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-**DERNIER NUMÉRO DE NOTE : 4**
+**DERNIER NUMÉRO DE NOTE : 5**
 
 * Prendre le dernier numéro de note pour composer la nouvelle,
 * créer la nouvelle note comme un titre de niveau 3
@@ -48,3 +48,55 @@ Ce qu'il faut comprendre, c'est que pour le moment au moins, les brins ne sont p
 * les faire changer de type en passer d'une liste à l'autre (c'est la raison pour laquelle tous les titres de types de brin sont affichés.
 
 À l'avenir, on pourra imaginer que l'ordre des brins sera conservé.
+
+### N0005
+
+Le déplacement des brins dans le panneau des brins est un processus assez complexe puisqu'il permet :
+
+* de définir le parent du brin déplacé,
+* de définir le type du brin déplacé.
+
+Les cas qui peuvent se produire sont les suivants :
+
+```
+
+FLECHE BAS + CMD
+
+  => déplacement du brin vers le bas
+
+  • 1. Le brin courant possède un parent
+    + 1.1. On le fait sortir de son parent en le faisant passer sous son parent.
+  • 2. Le brin courant ne possède pas de parent
+    + 2.1 Le nœud suivant est un brin
+      - 2.1.1 Le brin courant possède des enfants.
+        => On le déplace après le brin suivant.
+      - 2.1.2 Le brin courant ne possède pas d'enfants.
+        => On le met comment enfant du brin suivant.
+    + 2.2 Le nœud suivant est un titre de type
+      => On passe le brin courant sous ce titre et on change son type de brin.
+    + 2.3 Il n'y a pas de nœud suivant.
+      => Rien à faire.
+
+```
+
+Et pour la flèche haut :
+
+```
+Flèche Haut + CMD
+
+  => Déplacement du brin courant vers le haut.
+
+  • 1. Le brin courant possède un parent
+    => On le fait sortir de son parent en le plaçant AVANT son parent.
+  • 2. Le brin courant ne possède pas de parent
+    + 2.1 Il n'y a pas de nœud avant
+      => On ne fait rien.
+    + 2.2 Le nœud avant est un DIV de titre de type
+      => On remonte le brin courant, qui passe donc dans le type précédent.
+    + 2.3 Le nœud avant est un brin
+      - 2.3.1 Le brin courant a des enfants
+        => On le déplace avant le brin précédent
+      - 2.3.2 Le brin courant n'a pas d'enfants
+        => On le met dans les enfants du nœud précédent.
+
+```
