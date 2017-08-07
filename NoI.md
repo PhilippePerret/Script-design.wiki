@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-**DERNIER NUMÉRO DE NOTE : 3**
+**DERNIER NUMÉRO DE NOTE : 4**
 
 * Prendre le dernier numéro de note pour composer la nouvelle,
 * créer la nouvelle note comme un titre de niveau 3
@@ -39,3 +39,12 @@ iMaxLetter             L'index maximum de lettres. i.e. le nombre de lettres act
 previousWindowOnKeyUp  Le gestionnaire de keyUp avant l'activation du DOMElement courant
 
 ```
+
+### N0004
+
+Ce qu'il faut comprendre, c'est que pour le moment au moins, les brins ne sont pas classables dans le panneau. Donc, les déplacer ne sert pas à les classer mais à : 
+
+* les entrer ou les sortir d'un parent (lorsque le brin n'a pas de parent, si on le descend ou on le monte, il entre d'abord dans le brin qui le suit ou le précède),
+* les faire changer de type en passer d'une liste à l'autre (c'est la raison pour laquelle tous les titres de types de brin sont affichés.
+
+À l'avenir, on pourra imaginer que l'ordre des brins sera conservé.
