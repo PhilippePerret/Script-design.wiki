@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-**DERNIER NUMÉRO DE NOTE : 6**
+**DERNIER NUMÉRO DE NOTE : 7**
 
 * Prendre le dernier numéro de note pour composer la nouvelle,
 * créer la nouvelle note comme un titre de niveau 3
@@ -118,3 +118,39 @@ Pour rappel, cette méthode est la seule méthode responsable de l'association d
 Principe : **Tous les « parags seuls » sont associés avec tous les autres parags fournis.**
 
 Cela sous-entend donc qu'aucun « parag non seul » ne peut être associé, ni avec les parags de son panneau fournis, ni avec les parags d'un autre panneau fournis.
+
+### N0007
+
+Forme de la donnée relatives enregistrée.
+
+Pour que la donnée à enregistrer soit moins conséquente, on utilise des noms très réduit. À la base, la  donnée *relatives* d'un parag se présente ainsi :
+
+```json
+
+"<PARAG ID>": {"t": "<PAN 1 LETTRE>", "r":{ ... définition relatifs ... }}
+
+```
+
+> Noter que l'ID du parag est un `String` (JSON ne supporte pas les clés numérique.
+
+> Le "t" correspond au panneau de parag en question ("t" comme "tableau").
+
+> Le "r" correspond aux données des relatives proprement dites.
+
+La valeur `r` a la forme :
+
+```json
+
+"r":{"<PAN 1 LETTRE>":[liste ID], "<PAN 1 LETTRE>":[liste ID], etc.}
+
+```
+
+Le PAN 1 LETTRE est défini dans PANNEAUX_DATA :
+
+```js
+
+Projet.PANNEAUX_DATA[panneau]     = 'la_lettre'
+Projet.PANNEAUX_DATA['la_lettre'] = 'le_panneau'
+
+```
+
