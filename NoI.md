@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-**DERNIER NUMÉRO DE NOTE : 5**
+**DERNIER NUMÉRO DE NOTE : 6**
 
 * Prendre le dernier numéro de note pour composer la nouvelle,
 * créer la nouvelle note comme un titre de niveau 3
@@ -100,3 +100,21 @@ Flèche Haut + CMD
         => On le met dans les enfants du nœud précédent.
 
 ```
+
+### N0006
+
+**Principe de l'association des parags**
+
+Ce principe concerne l'association des parags entre eux, en sachant qu'un parag ou que plusieurs parag d'un panneau peuvent être associés à un ou plusieurs parags d'un autre panneau. Par exemple, un parag du synopsis pourra être décomposé en plusieurs parags dans le scénier, et tous ces parags sont associés. Ou plus exactement, le parag du synopsis est associé avec chacun des parag du scénier (mais les parags du scénier ne sont pas associés entre eux).
+
+Dans la suite, on appelle « parag seul » un parag qui est le seul parag d'un panneau donné envoyé à une certaine méthode (le panneau, bien sûr, peut contenir d'autre parag). Par exemple, dans l'exemple précédent avec le scénier, le parag du synopsis est un « parag seul ».
+
+On appelle « parag non seul », au contraire, un parag qui appartient à une liste de plusieurs parags *du même panneau* envoyés à une certaine méthode.
+
+Principe appliqué par la méthode `Relatives#associate` pour associer les parags
+
+Pour rappel, cette méthode est la seule méthode responsable de l'association des parags. Elle reçoit une liste de parags qu'il faut associer entre eux.
+
+Principe : **Tous les « parags seuls » sont associés avec tous les autres parags fournis.**
+
+Cela sous-entend donc qu'aucun « parag non seul » ne peut être associé, ni avec les parags de son panneau fournis, ni avec les parags d'un autre panneau fournis.
