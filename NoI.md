@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-**DERNIER NUMÉRO DE NOTE : 7**
+**DERNIER NUMÉRO DE NOTE : 9**
 
 * Prendre le dernier numéro de note pour composer la nouvelle,
 * créer la nouvelle note comme un titre de niveau 3
@@ -154,3 +154,12 @@ Projet.PANNEAUX_DATA['la_lettre'] = 'le_panneau'
 
 ```
 
+### N0008
+
+Ce qu'on appelle un « Panneau », dans Script-design, est bien plus qu'un simple panneau d'affichage. C'est un macro-élément permettant de développer le projet. Un synopsis est un panneau, un scénier est un panneau, le manuscrit est un panneau.
+
+Ils s'appellent « Panneau » simplement parce que chacun de ces macro-éléments peut être affiché dans un panneau. Ce sont ses éléments qui sont affichés, des `Parags`, diminutif de `Paragraphe`. Cf. note N0009.
+
+### N0009
+
+Un « parag » est un élément de Panneau (cf. note N0008 ci-dessus). Il pourrait s'appeler « paragraphe » si c'était réellement un paragraphe. Mais en réalité, un `parag` est comme un paragraphe mais il peut comporter plusieurs retours-chariots, alors qu'un retour-chariot met fin à un paragraphe dans le monde réel du texte.
